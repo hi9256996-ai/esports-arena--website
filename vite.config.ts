@@ -4,8 +4,15 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
+  // Default to the GitHub Pages repository subpath for production builds,
+  // while keeping "/" during local/AI Studio dev server execution.
+  const base =
+    process.env.VITE_BASE_PATH ||
+    (command === 'build' ? '/esports-arena--website/' : '/');
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),

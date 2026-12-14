@@ -15,12 +15,14 @@ import { RulesPage } from './pages/public/RulesPage';
 import { PrivacyPolicyPage } from './pages/public/PrivacyPolicyPage';
 import { TermsPage } from './pages/public/TermsPage';
 
+const routerBase = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
+
 export default function App() {
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
         <EsportsProvider>
-          <BrowserRouter>
+          <BrowserRouter basename={routerBase}>
             <Routes>
               <Route element={<PublicLayout />}>
                 <Route path="/" element={<HomePage />} />

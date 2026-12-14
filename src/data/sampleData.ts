@@ -7,13 +7,16 @@ import type { EsportsDataStore } from '../types/esports';
  * once Firebase Authentication and Firestore are provisioned and connected.
  */
 
+const withBase = (assetPath: string): string =>
+  `${import.meta.env.BASE_URL}${assetPath.replace(/^\/+/, '')}`;
+
 export const SAMPLE_ASSETS = {
-  heroArena: '/src/assets/images/hero_esports_arena_1797186047604.jpg',
-  bermudaBanner: '/src/assets/images/banner_bermuda_championship_1797186047729.jpg',
-  purgatoryBanner: '/src/assets/images/banner_purgatory_invitational_1797186047242.jpg',
-  kalahariBanner: '/src/assets/images/banner_kalahari_showdown_1797186049243.jpg',
-  clashSquadBanner: '/src/assets/images/banner_clash_squad_cup_1797186049838.jpg',
-  androidPreview: '/src/assets/images/android_app_preview_1797186050538.jpg',
+  heroArena: withBase('src/assets/images/hero_esports_arena_1797186047604.jpg'),
+  bermudaBanner: withBase('src/assets/images/banner_bermuda_championship_1797186047729.jpg'),
+  purgatoryBanner: withBase('src/assets/images/banner_purgatory_invitational_1797186047242.jpg'),
+  kalahariBanner: withBase('src/assets/images/banner_kalahari_showdown_1797186049243.jpg'),
+  clashSquadBanner: withBase('src/assets/images/banner_clash_squad_cup_1797186049838.jpg'),
+  androidPreview: withBase('src/assets/images/android_app_preview_1797186050538.jpg'),
 } as const;
 
 export const PRESET_BANNERS = [

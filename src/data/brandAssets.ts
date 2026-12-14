@@ -4,25 +4,34 @@
  * zero stock photos, zero unrelated gaming imagery, and zero AI-substituted artwork.
  */
 
+const withBase = (assetPath: string): string =>
+  `${import.meta.env.BASE_URL}${assetPath.replace(/^\/+/, '')}`;
+
 export const BRAND_ASSETS = {
   /** Official Esports Arena metallic electric blue & purple winged emblem */
-  logo: '/assets/aistudio/mrCUDzTQEzMAvlYBjKMb7GToV4AjyhnVtc83ltXFW-PwMj6OJbmgG8-6xspnMUhqr8uSzGRTTBBVcaNer2ibHHtY1qsGJypUyI__bKAP6ff6cLbPeEEH8tAOpDlroMYOwzGwvn7wUpXP5VMgd2CjyKSYNAKN1v595cHlTvK0tnzNTIHQMDCMT3AdarIFDiQR_4f7a520c.jpeg',
+  logo: withBase(
+    'assets/aistudio/mrCUDzTQEzMAvlYBjKMb7GToV4AjyhnVtc83ltXFW-PwMj6OJbmgG8-6xspnMUhqr8uSzGRTTBBVcaNer2ibHHtY1qsGJypUyI__bKAP6ff6cLbPeEEH8tAOpDlroMYOwzGwvn7wUpXP5VMgd2CjyKSYNAKN1v595cHlTvK0tnzNTIHQMDCMT3AdarIFDiQR_4f7a520c.jpeg'
+  ),
 
   /** Mobile Home Screen & Live Matches dual-screen showcase */
-  homeAndMatches:
-    '/assets/aistudio/Gezl1VJB8843_EEQOzrZpoG6OHzEW5hKeFQg0kUDCpI9ddImZzn3vUtU31DSU-RXHxUfjrery4sDRlM0ck-K6dyp2uuzxfiVPh3IxSdcAP3k1ewNpcMchtiFaj1INtfGKPvOsUdHIv29SNwan-SSj3pM6B4GZFFvJ5w1H4oZyenUd1bfmTIxV04jSXYnBkim_597b9dbe.jpeg',
+  homeAndMatches: withBase(
+    'assets/aistudio/Gezl1VJB8843_EEQOzrZpoG6OHzEW5hKeFQg0kUDCpI9ddImZzn3vUtU31DSU-RXHxUfjrery4sDRlM0ck-K6dyp2uuzxfiVPh3IxSdcAP3k1ewNpcMchtiFaj1INtfGKPvOsUdHIv29SNwan-SSj3pM6B4GZFFvJ5w1H4oZyenUd1bfmTIxV04jSXYnBkim_597b9dbe.jpeg'
+  ),
 
   /** Multi-device Games, Tournaments & Tournament Schedule showcase */
-  tournamentsSchedule:
-    '/assets/aistudio/AeBPWlGqipThKo7FbBftKBsJpLav3QIwKnYHG17pHkbJxp4LT3LZZshuPGMUmg7LT13fNuPQD2FdFHV1DCuDAbXknul2tbi9yklA0GEd_voJujKyncTYM4bQGYjY89304pFn8v8kTpYvL9TBuz4dQDK6m-lave7FzmzJU9OmL6SFMtBVeYVqYo5VnjDwUL3S_d468d0d5.jpeg',
+  tournamentsSchedule: withBase(
+    'assets/aistudio/AeBPWlGqipThKo7FbBftKBsJpLav3QIwKnYHG17pHkbJxp4LT3LZZshuPGMUmg7LT13fNuPQD2FdFHV1DCuDAbXknul2tbi9yklA0GEd_voJujKyncTYM4bQGYjY89304pFn8v8kTpYvL9TBuz4dQDK6m-lave7FzmzJU9OmL6SFMtBVeYVqYo5VnjDwUL3S_d468d0d5.jpeg'
+  ),
 
   /** Futuristic dark Gamer / Player Profile dual-screen showcase */
-  playerProfile:
-    '/assets/aistudio/neIS0Z3eLfyUYhzwwRsfg7bGhtKS5bx_d1ip2as2Img4yLiw9ovQhe6kOUt2OihTUQTo08JSUuYl9CMl7P6eAp98n65tjljvZ5hs8lkjg-VZavmAeOMFSeCqOODPPAC63CvbT3QRIWHk4JX0c33uf1xUj-sJYodVc2jEnRUGQ2xU5Jgl18Fd8YzvuFSyhda7_38c55933.jpeg',
+  playerProfile: withBase(
+    'assets/aistudio/neIS0Z3eLfyUYhzwwRsfg7bGhtKS5bx_d1ip2as2Img4yLiw9ovQhe6kOUt2OihTUQTo08JSUuYl9CMl7P6eAp98n65tjljvZ5hs8lkjg-VZavmAeOMFSeCqOODPPAC63CvbT3QRIWHk4JX0c33uf1xUj-sJYodVc2jEnRUGQ2xU5Jgl18Fd8YzvuFSyhda7_38c55933.jpeg'
+  ),
 
   /** Global Leaderboard & Match Results Podium showcase */
-  leaderboardResults:
-    '/assets/aistudio/YEkqCpBvW05wniPWUcEVVSLRyxO1g04l_OdBNRf2J6S1h5GnF9eBi7DW1eWq2PAgej_pcEamK2RYEH8m_vPMDFCctTKYb-sz0SWn3Ugq_2yht_pEK1H4442KF8uFbmBvxCp2zAi70uxiIVRudRphZiOCxFVJN4KXyX4ZTBu_6KNbrdP1NsKH7GJfntG-RJ6d_21a8934a.jpeg',
+  leaderboardResults: withBase(
+    'assets/aistudio/YEkqCpBvW05wniPWUcEVVSLRyxO1g04l_OdBNRf2J6S1h5GnF9eBi7DW1eWq2PAgej_pcEamK2RYEH8m_vPMDFCctTKYb-sz0SWn3Ugq_2yht_pEK1H4442KF8uFbmBvxCp2zAi70uxiIVRudRphZiOCxFVJN4KXyX4ZTBu_6KNbrdP1NsKH7GJfntG-RJ6d_21a8934a.jpeg'
+  ),
 } as const;
 
 export interface ShowcaseSlide {
