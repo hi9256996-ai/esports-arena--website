@@ -1,0 +1,6 @@
+{
+  "name": "Esports Arena",
+  "description": "Compete. Dominate. Become Champion. Official Android app showcase and tournament platform for 100% free-entry Free Fire Solo, Duo, and Squad competitions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

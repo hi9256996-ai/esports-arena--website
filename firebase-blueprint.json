@@ -1,0 +1,352 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered Esports Arena player profile with Free Fire UID and private contact details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ign": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "freeFireUid": { "type": "string", "minLength": 5, "maxLength": 20, "pattern": "^[0-9]+$" },
+        "fullName": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "device": { "type": "string", "maxLength": 64 },
+        "region": { "type": "string", "maxLength": 48 },
+        "role": { "type": "string", "enum": ["player"] },
+        "status": { "type": "string", "enum": ["Verified", "Pending", "Suspended"] },
+        "matchesPlayed": { "type": "number" },
+        "booyahs": { "type": "number" },
+        "totalKills": { "type": "number" },
+        "seasonPoints": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "ign", "freeFireUid", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator registry document used for server-enforced Firestore RBAC.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["super_admin", "moderator"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Free Fire 100% Free Entry tournament event supporting Solo, Duo, and Squad formats with Manual or Automatic scoring.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "bannerUrl": { "type": "string", "maxLength": 2048 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "format": { "type": "string", "enum": ["Solo", "Duo", "Squad"] },
+        "map": { "type": "string", "enum": ["Bermuda", "Purgatory", "Kalahari", "Alpine", "NeXTerra"] },
+        "gameMode": { "type": "string", "enum": ["Battle Royale", "Clash Squad", "Lone Wolf"] },
+        "scoringMode": { "type": "string", "enum": ["Automatic", "Manual"] },
+        "date": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "maxLength": 16 },
+        "registrationDeadline": { "type": "string", "maxLength": 32 },
+        "maxSlots": { "type": "number" },
+        "registeredSlots": { "type": "number" },
+        "rules": { "type": "string", "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["Draft", "Registration Open", "Upcoming", "Live", "Completed", "Cancelled"] },
+        "roomReleased": { "type": "boolean" },
+        "resultPublicationStatus": { "type": "string", "enum": ["Unpublished", "Under Review", "Published"] },
+        "featured": { "type": "boolean" },
+        "honors": { "type": "string", "maxLength": 240 },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "bannerUrl",
+        "description",
+        "format",
+        "map",
+        "gameMode",
+        "scoringMode",
+        "date",
+        "startTime",
+        "registrationDeadline",
+        "maxSlots",
+        "registeredSlots",
+        "rules",
+        "status",
+        "roomReleased",
+        "resultPublicationStatus",
+        "honors",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Free tournament registration keyed deterministically by {tournamentId}_{userId} to prevent duplicate registrations.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tournamentName": { "type": "string", "maxLength": 120 },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "format": { "type": "string", "enum": ["Solo", "Duo", "Squad"] },
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "freeFireUid": { "type": "string", "minLength": 5, "maxLength": 20, "pattern": "^[0-9]+$" },
+        "contactEmail": { "type": "string", "format": "email", "maxLength": 120 },
+        "rosterSummary": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "tournamentName",
+        "userId",
+        "format",
+        "applicantName",
+        "freeFireUid",
+        "contactEmail",
+        "rosterSummary",
+        "status",
+        "submittedAt"
+      ]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Duo or Squad Free Fire roster registered by a verified captain.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "tag": { "type": "string", "minLength": 2, "maxLength": 8 },
+        "format": { "type": "string", "enum": ["Duo", "Squad"] },
+        "captainUserId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "captainIgn": { "type": "string", "maxLength": 40 },
+        "captainUid": { "type": "string", "maxLength": 20, "pattern": "^[0-9]+$" },
+        "members": { "type": "array" },
+        "registeredTournaments": { "type": "number" },
+        "status": { "type": "string", "enum": ["Verified", "Pending", "Rejected"] },
+        "seasonPoints": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "tag", "format", "captainUserId", "captainIgn", "captainUid", "members", "registeredTournaments", "status", "seasonPoints", "createdAt", "updatedAt"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Scheduled Free Fire match lobby linked to a parent tournament.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tournamentName": { "type": "string", "maxLength": 120 },
+        "roundLabel": { "type": "string", "maxLength": 80 },
+        "format": { "type": "string", "enum": ["Solo", "Duo", "Squad"] },
+        "map": { "type": "string", "enum": ["Bermuda", "Purgatory", "Kalahari", "Alpine", "NeXTerra"] },
+        "gameMode": { "type": "string", "enum": ["Battle Royale", "Clash Squad", "Lone Wolf"] },
+        "scheduledDate": { "type": "string", "maxLength": 20 },
+        "scheduledTime": { "type": "string", "maxLength": 16 },
+        "status": { "type": "string", "enum": ["Scheduled", "Check-In", "Live", "Completed"] },
+        "roomReleased": { "type": "boolean" },
+        "registeredCount": { "type": "number" },
+        "maxCount": { "type": "number" },
+        "broadcastLabel": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentName", "roundLabel", "format", "map", "gameMode", "scheduledDate", "scheduledTime", "status", "roomReleased", "registeredCount", "maxCount", "updatedAt"]
+    },
+    "RoomCredential": {
+      "title": "RoomCredential",
+      "description": "Custom Free Fire Room ID and Password controlled by moderators and readable only when released.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomId": { "type": "string", "maxLength": 32 },
+        "roomPassword": { "type": "string", "maxLength": 32 },
+        "released": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "roomId", "roomPassword", "released", "updatedBy", "updatedAt"]
+    },
+    "TournamentResult": {
+      "title": "TournamentResult",
+      "description": "Official moderator-verified tournament outcome supporting Manual or Automatic scoring.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tournamentName": { "type": "string", "maxLength": 120 },
+        "format": { "type": "string", "enum": ["Solo", "Duo", "Squad"] },
+        "map": { "type": "string", "enum": ["Bermuda", "Purgatory", "Kalahari", "Alpine", "NeXTerra"] },
+        "gameMode": { "type": "string", "enum": ["Battle Royale", "Clash Squad", "Lone Wolf"] },
+        "scoringMode": { "type": "string", "enum": ["Automatic", "Manual"] },
+        "completedDate": { "type": "string", "maxLength": 20 },
+        "championName": { "type": "string", "maxLength": 80 },
+        "runnerUpName": { "type": "string", "maxLength": 80 },
+        "mvpIgn": { "type": "string", "maxLength": 40 },
+        "mvpKills": { "type": "number" },
+        "publicationStatus": { "type": "string", "enum": ["Unpublished", "Under Review", "Published"] },
+        "standings": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentName", "format", "map", "gameMode", "scoringMode", "completedDate", "championName", "runnerUpName", "mvpIgn", "mvpKills", "publicationStatus", "standings", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Official player or squad season ranking document.",
+      "type": "object",
+      "properties": {
+        "entryType": { "type": "string", "enum": ["player", "squad"] },
+        "rank": { "type": "number" },
+        "displayName": { "type": "string", "maxLength": 64 },
+        "freeFireUid": { "type": "string", "maxLength": 20 },
+        "teamTag": { "type": "string", "maxLength": 12 },
+        "captainIgn": { "type": "string", "maxLength": 40 },
+        "region": { "type": "string", "maxLength": 48 },
+        "matches": { "type": "number" },
+        "booyahs": { "type": "number" },
+        "kills": { "type": "number" },
+        "placementPoints": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "visible": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entryType", "rank", "displayName", "matches", "booyahs", "kills", "totalPoints", "visible", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Public announcement banner or platform notice authored by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["Tournament", "Maintenance", "Rules", "App Update"] },
+        "pinned": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "category", "pinned", "published", "createdAt"]
+    },
+    "AppSetting": {
+      "title": "AppSetting",
+      "description": "Global platform configuration document (website, android app APK metadata, scoring settings).",
+      "type": "object",
+      "properties": {
+        "section": { "type": "string", "enum": ["website", "app", "platform"] },
+        "payload": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["section", "payload", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Admin-dispatched notification history record.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 500 },
+        "audience": { "type": "string", "enum": ["All Players", "Registered Participants", "Squad Captains", "Android App Users"] },
+        "channel": { "type": "string", "enum": ["Push & Web", "Android Push", "In-App Banner"] },
+        "status": { "type": "string", "enum": ["Sent", "Scheduled"] },
+        "recipientCount": { "type": "number" },
+        "sentAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "audience", "channel", "status", "recipientCount", "sentAt"]
+    },
+    "SupportReport": {
+      "title": "SupportReport",
+      "description": "Player support ticket, result dispute, or anti-cheat report.",
+      "type": "object",
+      "properties": {
+        "ticketCode": { "type": "string", "maxLength": 24 },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerIgn": { "type": "string", "maxLength": 40 },
+        "freeFireUid": { "type": "string", "maxLength": 20, "pattern": "^[0-9]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Room Access", "Result Dispute", "Fair Play / Cheat Report", "Registration Help", "General"] },
+        "subject": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Open", "Investigating", "Resolved"] },
+        "adminNote": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketCode", "userId", "playerIgn", "freeFireUid", "email", "category", "subject", "message", "status", "adminNote", "createdAt"]
+    },
+    "AdminActivityLog": {
+      "title": "AdminActivityLog",
+      "description": "Immutable admin audit trail recording tournament, room, result, and settings mutations.",
+      "type": "object",
+      "properties": {
+        "timestamp": { "type": "string", "format": "date-time" },
+        "adminUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminName": { "type": "string", "maxLength": 80 },
+        "action": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Tournament", "Room", "Player", "Result", "System", "Support"] },
+        "target": { "type": "string", "maxLength": 140 },
+        "details": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["timestamp", "adminUid", "adminName", "action", "category", "target", "details"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Player profiles containing PII; strictly restricted to owner or admin."
+    },
+    "/admin_users/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authoritative RBAC admin allowlist; read own doc or admin, write super-admin only."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Publicly readable non-draft Free Fire tournaments; admin-only writes."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Deterministic {tournamentId}_{userId} free registration records preventing duplicates."
+    },
+    "/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/Team" },
+      "description": "Duo and Squad Free Fire teams; verified teams readable publicly, captain/admin write."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/Match" },
+      "description": "Match schedules linked to tournaments; publicly readable, admin-only writes."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/RoomCredential" },
+      "description": "Custom Room ID & Password; readable by verified participants only when released or by admins."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/TournamentResult" },
+      "description": "Official match results; published results publicly readable, admin-only writes."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Season player and squad standings; visible entries publicly readable, admin-only writes."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Platform announcements; published entries publicly readable, admin-only writes."
+    },
+    "/app_settings/{settingKey}": {
+      "schema": { "$ref": "#/entities/AppSetting" },
+      "description": "Website, Android APK, and platform scoring settings; publicly readable, admin-only writes."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Dispatched notifications history; admin-managed."
+    },
+    "/support_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SupportReport" },
+      "description": "Player support tickets & fair-play reports; owner creates/reads own, admin manages all."
+    },
+    "/admin_activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminActivityLog" },
+      "description": "Admin audit trail; strictly admin-only read/create, immutable."
+    }
+  }
+}
